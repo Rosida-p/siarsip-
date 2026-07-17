@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIARSIP - Arsip Surat</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f6f7f9;
+    color: #1f2430;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar {
+    width: 220px;
+    background: #10182b;
+    color: #cbd2e1;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 18px;
+  }
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #1a2440;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .brand-text .title {
+    color: #f0a93a;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+  }
+  .brand-text .subtitle {
+    color: #7c8598;
+    font-size: 11px;
+    margin-top: 1px;
+    line-height: 1.3;
+  }
+  .brand-toggle {
+    margin-left: auto;
+    color: #58607a;
+    font-size: 14px;
+  }
+
+  .nav-section { padding: 6px 10px; }
+  .nav-label {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    color: #58607a;
+    padding: 14px 12px 6px;
+    font-weight: 600;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #b8bfd1;
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+  }
+  .nav-item:hover { background: #182140; color: #fff; }
+  .nav-item .icon { width: 16px; text-align: center; opacity: 0.85; }
+  .nav-item.active {
+    background: #182140;
+    color: #fff;
+    border: 1px solid #3a4568;
+  }
+  .nav-badge {
+    margin-left: auto;
+    background: #e5484d;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 10px;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 14px 16px;
+    border-top: 1px solid #1c2540;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #1a2440;
+    border: 1.5px solid #f0a93a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #f0a93a;
+    flex-shrink: 0;
+  }
+  .user-name { font-size: 13px; font-weight: 600; color: #fff; }
+  .user-role { font-size: 11px; color: #f0a93a; }
+
+  /* ---------- MAIN ---------- */
+  .main { flex: 1; }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    background: #fff;
+    border-bottom: 1px solid #e7e9ee;
+  }
+  .topbar h1 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #171c28;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #e0e2e8;
+    background: #fff;
+    color: #2a2f3a;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #f5f6f8; }
+  .btn-gold {
+    background: #e0a63a;
+    color: #241a04;
+    border-color: #e0a63a;
+    font-weight: 700;
+  }
+  .btn-gold:hover { background: #d19a30; }
+  .btn-dark {
+    background: #171c28;
+    color: #fff;
+    border-color: #171c28;
+  }
+  .btn-dark:hover { background: #262d3d; }
+
+  .content { padding: 24px 32px; }
+
+  /* ---------- FILTER BAR ---------- */
+  .filter-card {
+    background: #fff;
+    border: 1px solid #e7e9ee;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .search-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #e2e4ea;
+    border-radius: 8px;
+    padding: 9px 14px;
+    color: #9099ac;
+    font-size: 13.5px;
+  }
+  .search-box input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 13.5px;
+    color: #1f2430;
+  }
+  .search-box .clear-x { cursor: pointer; color: #b7bccb; }
+
+  .filter-toggle-group {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .toggle-btn {
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #e0e2e8;
+    background: #fff;
+    color: #545b6b;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toggle-btn.active {
+    background: #171c28;
+    color: #fff;
+    border-color: #171c28;
+  }
+
+  .kategori-select {
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .kategori-select .field-label {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    color: #9099ac;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e4ea;
+    font-size: 13px;
+    color: #2a2f3a;
+    background: #fff;
+  }
+
+  .filter-row-2 {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .month-field .field-label {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    color: #9099ac;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .month-field input[type="month"] {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e4ea;
+    font-size: 13px;
+    color: #2a2f3a;
+  }
+
+  /* ---------- TABLE CARD ---------- */
+  .table-card {
+    background: #f4f5f8;
+    border: 1px solid #e7e9ee;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+  }
+  .table-title { font-size: 14.5px; font-weight: 700; color: #1a1f2b; }
+  .export-actions { display: flex; gap: 10px; }
+
+  .table-wrap {
+    overflow-x: auto;
+    background: #fff;
+    margin: 0 1px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1100px;
+  }
+  thead th {
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: 0.5px;
+    color: #9099ac;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-bottom: 1px solid #edeef2;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 16px;
+    font-size: 13.5px;
+    color: #2a2f3a;
+    border-bottom: 1px solid #f1f2f5;
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .no-surat { color: #2856c9; font-weight: 700; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .pill-masuk { background: #e6effe; color: #2d63d1; }
+  .pill-keluar { background: #fdf1d8; color: #a9740e; }
+  .pill-undangan { background: #eef0f4; color: #545b6b; }
+  .pill-laporan { background: #e6effe; color: #2d63d1; }
+  .pill-suratresmi { background: #f2ecfc; color: #7440c7; }
+  .pill-notadinas { background: #fdf1d8; color: #a9740e; }
+  .pill-saya { background: #fdf6e0; color: #a9740e; }
+
+  .status-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .status-diproses { background: #fdf1d8; color: #a9740e; }
+  .status-dikirim { background: #e6effe; color: #2d63d1; }
+  .status-masuk { background: #e6effe; color: #2d63d1; }
+  .status-selesai { background: #e2f6e9; color: #1c8a4b; }
+
+  .aksi-cell { display: flex; gap: 6px; }
+  .icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid #e2e4ea;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12.5px;
+  }
+  .icon-btn:hover { background: #f5f6f8; }
+  .icon-btn.edit { border-color: #f3e3ad; color: #b8860b; background: #fffcf0; }
+  .icon-btn.delete { border-color: #f3d3cf; color: #d9483a; background: #fdf7f6; }
+
+  .table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #fff;
+  }
+  .table-footer .count { font-size: 12.5px; color: #9099ac; }
+  .pagination { display: flex; gap: 6px; }
+  .page-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: 1px solid #e2e4ea;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #545b6b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .page-btn.active { background: #171c28; color: #fff; border-color: #171c28; }
+  .page-btn:hover:not(.active) { background: #f5f6f8; }
+</style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🛡️</div>
+      <div class="brand-text">
+        <div class="title">SIARSIP</div>
+        <div class="subtitle">Bidtik Polda<br>Lampung</div>
+      </div>
+      <div class="brand-toggle">▦</div>
+    </div>
+
+    <nav class="nav-section">
+      <a class="nav-item"><span class="icon">📊</span>Dashboard</a>
+      <a class="nav-item active"><span class="icon">🗂️</span>Arsip Surat<span class="nav-badge">5</span></a>
+      <a class="nav-item"><span class="icon">📋</span>Laporan</a>
+    </nav>
+
+    <div class="nav-label">ADMIN</div>
+    <nav class="nav-section" style="padding-top:0;">
+      <a class="nav-item"><span class="icon">📄</span>Log Aktivitas</a>
+      <a class="nav-item"><span class="icon">👥</span>Kelola User</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar">AD</div>
+      <div>
+        <div class="user-name">Bripka Andika</div>
+        <div class="user-role">Admin</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <h1>🗂️ Arsip Surat</h1>
+      <button class="btn btn-gold">⬆ Upload Surat</button>
+    </div>
+
+    <div class="content">
+      <!-- FILTER -->
+      <div class="filter-card">
+        <div class="filter-row">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Cari perihal, nomor, pengirim...">
+            <span class="clear-x">✕</span>
+          </div>
+          <div class="filter-toggle-group">
+            <button class="toggle-btn active">Semua</button>
+            <button class="toggle-btn">📥 Masuk</button>
+            <button class="toggle-btn">📤 Keluar</button>
+          </div>
+          <div class="kategori-select">
+            <div class="field-label">KATEGORI</div>
+            <select>
+              <option>Semua</option>
+              <option>Undangan</option>
+              <option>Laporan</option>
+              <option>Surat Resmi</option>
+              <option>Nota Dinas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-row-2">
+          <div class="month-field">
+            <div class="field-label">BULAN</div>
+            <input type="month" value="june 2025">
+          </div>
+          <button class="btn btn-dark">Cari</button>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-card">
+        <div class="table-header">
+          <div class="table-title">240 surat terarsip</div>
+          <div class="export-actions">
+            <button class="btn">📄 PDF</button>
+            <button class="btn">📊 Excel</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NO SURAT</th>
+                <th>JENIS</th>
+                <th>TGL</th>
+                <th>PENGIRIM / TUJUAN</th>
+                <th>PERIHAL</th>
+                <th>KATEGORI</th>
+                <th>DIUPLOAD</th>
+                <th>STATUS</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="no-surat">SM/020/VI/2025</td>
+                <td><span class="pill pill-masuk">📥 Masuk</span></td>
+                <td>23 Jun</td>
+                <td>Mabes Polri</td>
+                <td>Undangan Rakorda TIK</td>
+                <td><span class="pill pill-undangan">Undangan</span></td>
+                <td><span class="pill pill-saya">⭐ Saya</span></td>
+                <td><span class="status-pill status-diproses">Diproses</span></td>
+                <td>
+                  <div class="aksi-cell">
+                    <div class="icon-btn">👁</div>
+                    <div class="icon-btn edit">✏️</div>
+                    <div class="icon-btn delete">🗑️</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="no-surat">SK/015/VI/2025</td>
+                <td><span class="pill pill-keluar">📤 Keluar</span></td>
+                <td>23 Jun</td>
+                <td>Mabes Polri</td>
+                <td>Laporan Operasi Kamtibmas</td>
+                <td><span class="pill pill-laporan">Laporan</span></td>
+                <td>Bripka Andika</td>
+                <td><span class="status-pill status-dikirim">Dikirim</span></td>
+                <td>
+                  <div class="aksi-cell">
+                    <div class="icon-btn">👁</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="no-surat">SM/019/VI/2025</td>
+                <td><span class="pill pill-masuk">📥 Masuk</span></td>
+                <td>22 Jun</td>
+                <td>Gubernur Lampung</td>
+                <td>Permohonan Pengamanan Acara</td>
+                <td><span class="pill pill-suratresmi">Surat Resmi</span></td>
+                <td><span class="pill pill-saya">⭐ Saya</span></td>
+                <td><span class="status-pill status-masuk">Masuk</span></td>
+                <td>
+                  <div class="aksi-cell">
+                    <div class="icon-btn">👁</div>
+                    <div class="icon-btn edit">✏️</div>
+                    <div class="icon-btn delete">🗑️</div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="no-surat">SM/018/VI/2025</td>
+                <td><span class="pill pill-masuk">📥 Masuk</span></td>
+                <td>21 Jun</td>
+                <td>Kemenkes RI</td>
+                <td>Edaran Protokol Kesehatan</td>
+                <td><span class="pill pill-notadinas">Nota Dinas</span></td>
+                <td>Kompol Sari</td>
+                <td><span class="status-pill status-selesai">Selesai</span></td>
+                <td>
+                  <div class="aksi-cell">
+                    <div class="icon-btn">👁</div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <div class="count">1–4 dari 240</div>
+          <div class="pagination">
+            <div class="page-btn">‹</div>
+            <div class="page-btn active">1</div>
+            <div class="page-btn">2</div>
+            <div class="page-btn">3</div>
+            <div class="page-btn">›</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
